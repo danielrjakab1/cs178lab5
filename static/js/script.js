@@ -98,7 +98,7 @@ function get_params(){
     return {'day': day, 'humidity': humidity, 'temp': temp, 'wind': wind}
 }
 
-// TODO: Write a function that removes the old data points and redraws the scatterplot
+// TODO --> DONE: Write a function that removes the old data points and redraws the scatterplot
 function update_scatter(data, svg, scale){
     // Remove old circles
     svg.selectAll("circle").remove()
@@ -107,8 +107,12 @@ function update_scatter(data, svg, scale){
     draw_scatter(data, svg, scale)
 }
 
-// TODO: Write a function that updates the y-axis, removes the old bars, and redraws the bars
+// TODO --> DONE: Write a function that updates the y-axis, removes the old bars, and redraws the bars
 function update_bar(data, max_count, svg, scale){
+    svg.selectAll("rect").remove()
+    svg.select('.bar-yaxis').remove()
+    scale['y'].domain([0, max_count])
+    draw_yaxis('bar', svg, scale['y'])
 
     draw_bar(data, svg, scale)
 }
